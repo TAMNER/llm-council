@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2A60C">
+  <meta name="description" content="Run a decision past five different perspectives, read their criticisms and compare the verdict when the evidence changes.">
+  <title>LLM Council</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="council.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="history.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>LLM Council</h1>
+      <button class="light" id="history" type="button">History</button>
+    </header>
+    <noscript>Turn on JavaScript to run the offline examples.</noscript>
+    <p id="notice" role="status" hidden></p>
+    <section id="start">
+      <p id="intro">Five members answer separately, then challenge each other’s reasoning. The chair makes the call.</p>
+      <div class="mode">
+        <strong id="mode">Offline demo</strong>
+        <span id="explain">Written examples. No model calls.</span>
+        <button type="button" id="switch" class="link" hidden>Use live models</button>
+      </div>
+      <form id="brief">
+        <div class="card card--lifted">
+          <div id="examples">
+            <div class="choices" role="group" aria-label="Choose a case">
+              <button type="button" data-case="imports" aria-pressed="true">A risky release</button>
+              <button type="button" data-case="invoices" aria-pressed="false">Invoice matching</button>
+            </div>
+            <h2 id="question"></h2>
+            <p id="context"></p>
+            <label class="check"><input type="checkbox" id="evidence"><span id="fact"></span></label>
+          </div>
+          <div id="custom" hidden>
+            <label>Your question<textarea id="ask" rows="2" maxlength="400"></textarea></label>
+            <label>What should the panel know?<textarea id="background" rows="4" maxlength="1000"></textarea></label>
+            <p>Use invented details. Omit names, addresses, health information, private messages, account details and amounts.</p>
+          </div>
+          <div id="table" aria-label="Panel"></div>
+          <details id="options">
+            <summary>Change the panel or try a failure</summary>
+            <p id="balance">Include a questioner, a doer and someone who sees the wider picture.</p>
+            <div id="seats"></div>
+            <label id="faults">Simulate a problem
+              <select id="fault">
+                <option value="">None</option>
+                <option value="member">One member times out</option>
+                <option value="chair">The chair times out</option>
+              </select>
+            </label>
+          </details>
+          <p id="problem" role="alert" hidden></p>
+          <button id="run" type="submit">Run council</button>
+        </div>
+        <p id="storage"></p>
+      </form>
+    </section>
+    <section id="report" hidden aria-label="Council result"></section>
+    <section id="archive" hidden>
+      <div class="split"><h2>History</h2><button id="new" class="light">New council</button></div>
+      <p id="empty">Run a council to save your first decision here.</p>
+      <ul class="rows" id="records"></ul>
+    </section>
+  </main>
+  <dialog aria-labelledby="review-title">
+    <form method="dialog">
+      <h2 id="review-title">Review before sending</h2>
+      <p id="preview"></p>
+      <p id="models"></p>
+      <p>OpenRouter and the selected providers receive this text. The panel shares replies for review and the chair sees replies and criticisms. Up to 11 paid requests. History stays in this browser.</p>
+      <div class="actions">
+        <button value="edit" class="btn--secondary" autofocus>Edit</button>
+        <button id="confirm" value="send">Send to models</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
